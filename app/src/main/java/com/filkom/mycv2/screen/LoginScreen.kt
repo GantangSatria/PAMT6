@@ -16,9 +16,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.filkom.mycv2.viewmodel.UserViewModel
 
 @Composable
-fun Login(onLogin: () -> Unit, onDaftar:()-> Unit)
+fun Login(onLogin: () -> Unit, onDaftar:()-> Unit, viewModel: UserViewModel)
 {
     var nim by remember { mutableStateOf("") }
     var nama by remember { mutableStateOf("") }
@@ -32,16 +33,16 @@ fun Login(onLogin: () -> Unit, onDaftar:()-> Unit)
     ) {
         Text(text = "LOGIN")
         OutlinedTextField(
-            value = "email",
-            onValueChange = {},
+            value = email,
+            onValueChange = { email = it },
             label = { Text("email") },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 10.dp)
         )
         OutlinedTextField(
-            value = "passwd",
-            onValueChange = { },
+            value = passwd,
+            onValueChange = { passwd = it },
             label = { Text("password") },
             modifier = Modifier
                 .fillMaxWidth()
@@ -52,7 +53,11 @@ fun Login(onLogin: () -> Unit, onDaftar:()-> Unit)
             modifier = Modifier
                 .align(Alignment.CenterHorizontally)
                 .padding(vertical = 10.dp),
-            onClick = onLogin)
+            onClick = {
+                viewModel.login(email, passwd)
+                onLogin()
+            }
+        )
         {
             Text("LOGIN")
         }
@@ -65,8 +70,8 @@ fun Login(onLogin: () -> Unit, onDaftar:()-> Unit)
     }
 }
 
-@Preview
-@Composable
-fun loginPreview() {
-    Login({},{})
-}
+//@Preview
+//@Composable
+//fun loginPreview() {
+//    Login({},{})
+//}

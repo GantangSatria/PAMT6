@@ -13,9 +13,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.filkom.mycv2.viewmodel.UserViewModel
 
 @Composable
-fun Detail(onDaftar: () -> Unit)
+fun Detail(onDaftar: () -> Unit, viewModel: UserViewModel)
 {
     Column (
         modifier = Modifier
@@ -29,22 +30,32 @@ fun Detail(onDaftar: () -> Unit)
                 .fillMaxWidth(),
             textAlign = TextAlign.Center
         )
-        Text(
-            text = "NIM: 225150600000",fontSize = 14.sp,
-            modifier = Modifier.padding(vertical = 10.dp)
-        )
-        Text(
-            text = "Nama: Gantang Satria Yudha", fontSize = 14.sp,
-            modifier = Modifier.padding(vertical = 10.dp)
-        )
-        Text(
-            text = "Email: gantang610@student.ub.ac.id",fontSize = 14.sp,
-            modifier = Modifier.padding(vertical = 10.dp)
-        )
-        Text(
-            text = "Alamat: Malang",fontSize = 14.sp,
-            modifier = Modifier.padding(vertical = 10.dp)
-        )
+//        Text(
+//            text = "NIM: 225150600000",fontSize = 14.sp,
+//            modifier = Modifier.padding(vertical = 10.dp)
+//        )
+//        Text(
+//            text = "Nama: Gantang Satria Yudha", fontSize = 14.sp,
+//            modifier = Modifier.padding(vertical = 10.dp)
+//        )
+//        Text(
+//            text = "Email: gantang610@student.ub.ac.id",fontSize = 14.sp,
+//            modifier = Modifier.padding(vertical = 10.dp)
+//        )
+//        Text(
+//            text = "Alamat: Malang",fontSize = 14.sp,
+//            modifier = Modifier.padding(vertical = 10.dp)
+//        )
+
+        if (viewModel.nama.value.isNotEmpty()) {
+            Text("NIM: ${viewModel.nim.value}", modifier = Modifier.padding(vertical = 10.dp))
+            Text("Nama: ${viewModel.nama.value}", modifier = Modifier.padding(vertical = 10.dp))
+            Text("Email: ${viewModel.email.value}", modifier = Modifier.padding(vertical = 10.dp))
+            Text("Alamat: ${viewModel.alamat.value}", modifier = Modifier.padding(vertical = 10.dp))
+        } else {
+            Text("Login berhasil dengan email:")
+            Text(viewModel.email.value)
+        }
 
         Button (
             modifier = Modifier.align(Alignment.CenterHorizontally),
@@ -55,8 +66,8 @@ fun Detail(onDaftar: () -> Unit)
     }
 }
 
-@Preview
-@Composable
-fun detailPreview() {
-    Detail({})
-}
+//@Preview
+//@Composable
+//fun detailPreview() {
+//    Detail({})
+//}

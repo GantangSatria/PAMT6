@@ -10,7 +10,6 @@ class UserViewModel : ViewModel() {
     var alamat = mutableStateOf("")
     var password = mutableStateOf("")
 
-    // Fungsi untuk menyimpan data dari halaman daftar
     fun daftar(nimInput: String, namaInput: String, emailInput: String, alamatInput: String) {
         nim.value = nimInput
         nama.value = namaInput
@@ -18,7 +17,6 @@ class UserViewModel : ViewModel() {
         alamat.value = alamatInput
     }
 
-    // Fungsi untuk login
     fun login(emailInput: String, passwordInput: String) {
         email.value = emailInput
         password.value = passwordInput

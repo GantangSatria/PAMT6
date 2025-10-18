@@ -16,9 +16,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.filkom.mycv2.viewmodel.UserViewModel
 
 @Composable
-fun Daftar(onSimpan: () -> Unit) {
+fun Daftar(onSimpan: () -> Unit, viewModel: UserViewModel) {
     var nim by remember { mutableStateOf("") }
     var nama by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
@@ -61,7 +62,10 @@ fun Daftar(onSimpan: () -> Unit) {
         )
 
         Button(
-            onClick = onSimpan,
+            onClick = {
+                viewModel.daftar(nim, nama, email, alamat)
+                onSimpan()
+            },
             modifier = Modifier.padding(top = 10.dp)
         ) {
             Text("SIMPAN")
@@ -69,8 +73,8 @@ fun Daftar(onSimpan: () -> Unit) {
     }
 }
 
-@Preview
-@Composable
-fun daftarPreview() {
-    Daftar({})
-}
+//@Preview
+//@Composable
+//fun daftarPreview() {
+//    Daftar({})
+//}
